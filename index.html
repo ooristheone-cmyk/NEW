@@ -1,0 +1,2482 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>言碩科技 | 真空設備專業服務 - 真空鍍膜、電漿設備、幫浦維修專業服務</title>
+    <meta name="description" content="言碩科技擁有十幾年真空鍍膜與電漿設備設計製作經驗，提供真空鍍膜系統、電漿設備、設備維修改造、幫浦維修、真空零件等一站式服務。服務據點涵蓋台灣、越南、馬來西亞。">
+    <meta name="keywords" content="真空鍍膜, 電漿設備, 幫浦維修, 真空設備, 真空零件, 設備改造, 鍍膜設備, 電漿系統, 真空幫浦, 工業設備維修">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0B1120;
+            --primary-blue: #1A2332;
+            --accent-blue: #2D4A6E;
+            --accent-cyan: #00D4FF;
+            --accent-gold: #FFB800;
+            --silver: #A8B2C1;
+            --light-gray: #F5F7FA;
+            --dark-gray: #1E2936;
+            --white: #FFFFFF;
+            --text-dark: #E8EDF4;
+            --text-gray: #9CA8B8;
+            --bg-dark: #0F1825;
+            --bg-section: #141D2B;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-dark);
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0B1120 0%, #1A2845 50%, #2D4A6E 100%);
+            position: relative;
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 184, 0, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .tech-pattern {
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            position: relative;
+        }
+
+        .tech-pattern::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Loading Animation */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0B1120 0%, #1A2845 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(0, 212, 255, 0.2);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: transparent;
+            backdrop-filter: none;
+            border-bottom: 1px solid transparent;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(6, 12, 24, 0.42);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.96);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 800;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72), 0 0 18px rgba(0, 0, 0, 0.36);
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.82), 0 0 18px rgba(0, 212, 255, 0.62);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Mobile Menu */
+        .desktop-menu {
+            display: flex !important;
+            align-items: center;
+            gap: 0.15rem;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+
+        .desktop-menu .nav-link {
+            white-space: nowrap;
+            padding: 0.48rem 0.68rem;
+            font-size: 0.92rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            max-height: calc(100svh - 80px);
+            overflow-y: auto;
+            background: rgba(11, 17, 32, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 1rem 1rem;
+            transform: translateY(-12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu .nav-link {
+            display: block;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.08);
+            white-space: nowrap;
+        }
+
+        .mobile-menu .nav-link:last-child {
+            border-bottom: none;
+        }
+
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.12);
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+            padding: 0;
+            appearance: none;
+        }
+
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background: var(--accent-cyan);
+            margin: 3px 0;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(255, 184, 0, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .glow-text {
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 30px rgba(0, 212, 255, 0.55), 0 0 70px rgba(0, 212, 255, 0.28);
+        }
+
+        .hero-subtitle {
+            color: #FFFFFF;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.98), 0 0 26px rgba(0, 212, 255, 0.58);
+        }
+
+        /* Section Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: linear-gradient(145deg, var(--bg-section) 0%, var(--dark-gray) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Advantage Items */
+        .advantage-item {
+            background: linear-gradient(135deg, var(--bg-section) 0%, var(--dark-gray) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--accent-blue) 100%);
+            border-color: var(--accent-cyan);
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .advantage-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+        }
+
+        /* Process Steps */
+        .process-step {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 3rem;
+            width: 2px;
+            height: calc(100% - 3rem);
+            background: linear-gradient(180deg, var(--accent-cyan), transparent);
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.5), 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+
+        .process-layout {
+            width: min(1240px, 100%);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 780px) minmax(240px, 320px);
+            gap: clamp(3.25rem, 8vw, 7rem);
+            align-items: start;
+            justify-content: space-between;
+        }
+
+        .process-list {
+            min-width: 0;
+            max-width: 780px;
+        }
+
+        .process-articles-card {
+            position: sticky;
+            top: 110px;
+            justify-self: end;
+            width: min(100%, 320px);
+            border: 1px solid rgba(0, 212, 255, 0.22);
+            border-radius: 18px;
+            padding: 1.15rem;
+            background:
+                linear-gradient(145deg, rgba(13, 24, 39, 0.96), rgba(17, 28, 44, 0.92)),
+                radial-gradient(circle at 8% 0%, rgba(0, 212, 255, 0.12), transparent 42%);
+            box-shadow: 0 18px 52px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .process-articles-card h3 {
+            color: var(--text-dark);
+            font-size: 1.22rem;
+            font-weight: 800;
+            margin-bottom: 1.05rem;
+        }
+
+        .process-article-list {
+            display: grid;
+        }
+
+        .process-article-link {
+            display: block;
+            padding: 0.66rem 0;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.55;
+            border-bottom: 1px solid rgba(168, 178, 193, 0.14);
+            transition: color 0.25s ease, padding-left 0.25s ease;
+        }
+
+        .process-article-link:hover {
+            color: var(--accent-cyan);
+            padding-left: 0.35rem;
+        }
+
+        .process-article-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 1.2rem;
+            padding: 0.78rem 1rem;
+            border-radius: 999px;
+            color: var(--primary-dark);
+            background: linear-gradient(135deg, var(--accent-cyan), #7BEAFF);
+            text-decoration: none;
+            font-weight: 800;
+            box-shadow: 0 10px 28px rgba(0, 212, 255, 0.2);
+        }
+
+        .process-article-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 34px rgba(0, 212, 255, 0.28);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--primary-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4), 0 0 40px rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 212, 255, 0.6), 0 0 60px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Form Styles */
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            background: var(--bg-section);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2), 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        /* Map Container */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--primary-dark) 100%);
+            color: var(--text-gray);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .footer-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        @media (max-width: 768px) {
+            footer {
+                text-align: center;
+            }
+
+            footer .max-w-7xl > .grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2.6rem;
+                justify-items: center;
+                margin-bottom: 2rem;
+            }
+
+            footer .max-w-7xl > .grid > div {
+                width: 100%;
+                max-width: 380px;
+                text-align: center;
+            }
+
+            footer .max-w-7xl > .grid > div:first-child {
+                grid-column: auto;
+                max-width: 440px;
+                padding-bottom: 2.1rem;
+                border-bottom: 1px solid rgba(0, 212, 255, 0.16);
+            }
+
+            footer .max-w-7xl > .grid h3 {
+                font-size: clamp(2rem, 10vw, 3rem);
+                letter-spacing: 0.04em;
+                line-height: 1.15;
+            }
+
+            footer .max-w-7xl > .grid h4 {
+                position: relative;
+                display: inline-block;
+                font-size: 1.22rem;
+                margin-bottom: 1.45rem;
+                padding-bottom: 0.85rem;
+            }
+
+            footer .max-w-7xl > .grid h4::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                width: min(220px, 74vw);
+                height: 1px;
+                transform: translateX(-50%);
+                background: linear-gradient(90deg, rgba(0, 212, 255, 0), rgba(0, 212, 255, 0.75), rgba(0, 212, 255, 0));
+                box-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
+            }
+
+            footer .max-w-7xl > .grid ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.55rem;
+                font-size: 1.05rem;
+                line-height: 1.7;
+            }
+
+            footer .max-w-7xl > .grid li {
+                width: 100%;
+                text-align: center;
+                overflow-wrap: anywhere;
+            }
+
+            footer .footer-link {
+                display: inline-block;
+            }
+        }
+
+        @media (max-width: 380px) {
+            footer .max-w-7xl > .grid {
+                gap: 2.25rem;
+            }
+
+            footer .max-w-7xl > .grid h3 {
+                font-size: 2rem;
+            }
+
+            footer .max-w-7xl > .grid h4 {
+                font-size: 1.18rem;
+            }
+
+            footer .max-w-7xl > .grid ul {
+                font-size: 0.96rem;
+            }
+        }
+
+        /* Global Service Map Background */
+        .global-map-cover {
+            position: relative;
+            min-height: 660px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background-image:
+                linear-gradient(90deg, rgba(11, 17, 32, 0.88) 0%, rgba(11, 17, 32, 0.54) 42%, rgba(11, 17, 32, 0.18) 100%),
+                url('assets/global-service-map.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .global-map-cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(11, 17, 32, 0.42) 0%, rgba(11, 17, 32, 0.12) 45%, rgba(11, 17, 32, 0.54) 100%);
+            pointer-events: none;
+        }
+
+        .global-map-cover > div {
+            position: relative;
+            z-index: 1;
+        }
+
+        .global-location-card {
+            background: rgba(7, 18, 32, 0.54);
+            border: 1px solid rgba(0, 212, 255, 0.34);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+
+        /* Company Entrance Background */
+        .about-cover {
+            position: relative;
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-image:
+                linear-gradient(90deg, rgba(11, 17, 32, 0.96) 0%, rgba(11, 17, 32, 0.82) 42%, rgba(11, 17, 32, 0.44) 72%, rgba(11, 17, 32, 0.3) 100%),
+                url('assets/company-entrance.webp');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .about-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .about-cover__content {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+        }
+
+        .about-cover__label {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.42rem 0.8rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(0, 212, 255, 0.26);
+            border-radius: 999px;
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+
+        /* Brand Logo */
+        .brand-logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.78rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0;
+            min-width: 0;
+        }
+
+        .brand-logo-link img {
+            width: auto;
+            height: clamp(42px, 4.2vw, 56px);
+            max-width: min(230px, 46vw);
+            object-fit: contain;
+            filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.68));
+            flex-shrink: 0;
+        }
+
+        .brand-wordmark {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+            color: #fff;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.78);
+            white-space: nowrap;
+        }
+
+        .brand-wordmark strong {
+            display: block;
+            font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+            font-size: clamp(1.35rem, 1.8vw, 1.85rem);
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .brand-wordmark em {
+            display: block;
+            margin-top: 0.42rem;
+            font-style: normal;
+            font-size: clamp(0.92rem, 1.1vw, 1.12rem);
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+
+        /* Hero Cover Image */
+        .hero.hero-cover {
+            position: relative;
+            display: block;
+            min-height: 0;
+            background: #02060b;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 64% center;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero.hero-cover::before,
+        .hero.hero-cover::after {
+            display: none;
+        }
+
+        .hero-shell {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            padding-top: clamp(4.9rem, 8svh, 6.6rem);
+            padding-bottom: clamp(1.15rem, 3svh, 2.2rem);
+        }
+
+        .hero-copy {
+            max-width: min(720px, 54vw);
+            color: var(--white);
+        }
+
+        .hero-copy.fade-in.visible {
+            transform: translateY(clamp(1.3rem, 3.1vh, 2.35rem));
+        }
+
+        .hero-main-title {
+            margin: 0 0 clamp(1.1rem, 2vh, 1.55rem);
+            color: #f7f7f2;
+            font-family: 'Noto Serif TC', 'Noto Serif CJK TC', 'Source Han Serif TC', 'PMingLiU', serif;
+            font-size: clamp(2.35rem, 3.35vw, 4.05rem);
+            line-height: 1.28;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.92), 0 0 18px rgba(255, 184, 0, 0.14);
+        }
+
+        .hero-title-line {
+            display: block;
+            white-space: nowrap;
+        }
+
+        .hero-dot {
+            display: inline !important;
+            color: var(--accent-gold);
+            margin: 0 0.12em;
+            text-shadow: 0 0 18px rgba(255, 184, 0, 0.55);
+        }
+
+        .hero-audience-pill {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.58rem;
+            max-width: 100%;
+            margin-bottom: clamp(1rem, 2vh, 1.45rem);
+            padding: 0.66rem 1.24rem;
+            border: 1px solid rgba(255, 184, 0, 0.94);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--accent-gold);
+            font-size: clamp(0.96rem, 1.2vw, 1.13rem);
+            font-weight: 700;
+            letter-spacing: 0;
+            box-shadow: inset 0 0 18px rgba(255, 184, 0, 0.08), 0 0 22px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.86);
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: clamp(1rem, 1.28vw, 1.18rem);
+            line-height: 1.88;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.92);
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(92px, 118px));
+            gap: 0;
+            justify-content: start;
+            width: max-content;
+            max-width: 100%;
+            margin-top: clamp(1.55rem, 3.2vh, 2.45rem);
+            margin-left: -0.35rem;
+        }
+
+        .hero-feature {
+            min-width: 0;
+            padding: 0 0.95rem;
+            color: rgba(255, 255, 255, 0.92);
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.46);
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-feature:first-child {
+            padding-left: 0;
+        }
+
+        .hero-feature:last-child {
+            border-right: 0;
+            padding-right: 0;
+        }
+
+        .hero-feature__icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: clamp(48px, 4.1vw, 58px);
+            height: clamp(48px, 4.1vw, 58px);
+            margin: 0 auto 0.68rem;
+            color: rgba(255, 255, 255, 0.92);
+            filter: drop-shadow(0 5px 13px rgba(0, 0, 0, 0.72));
+        }
+
+        .hero-feature__icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.42;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .hero-feature__label {
+            display: block;
+            font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        @media (max-width: 1400px) and (min-width: 1181px) {
+            .hero-bg-image {
+                object-position: 67% center;
+            }
+
+            .hero-shell {
+                padding-top: clamp(4.5rem, 7svh, 5.7rem);
+                padding-bottom: clamp(1rem, 2.6svh, 1.7rem);
+            }
+
+            .hero-copy {
+                max-width: min(600px, 50vw);
+            }
+
+            .hero-main-title {
+                font-size: clamp(2.2rem, 3vw, 3.55rem);
+                line-height: 1.24;
+            }
+
+            .hero-description {
+                line-height: 1.76;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .hero-bg-image {
+                object-position: 72% center;
+            }
+
+            .hero-shell {
+                padding-top: 4.8rem;
+                padding-bottom: 1.4rem;
+            }
+
+            .hero-copy {
+                max-width: min(590px, 68vw);
+            }
+
+            .hero-main-title {
+                font-size: clamp(2rem, 4.65vw, 3.05rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .brand-logo-link {
+                gap: 0.56rem;
+            }
+
+            .brand-logo-link img {
+                height: 36px;
+                max-width: 160px;
+            }
+
+            .hero-bg-image {
+                object-position: 78% center;
+            }
+
+            .hero.hero-cover {
+                min-height: 0;
+                height: 100svh;
+                max-height: 100svh;
+                padding: 0;
+            }
+
+            .hero.hero-cover::before,
+            .hero.hero-cover::after {
+                display: none;
+            }
+
+            .hero-shell {
+                align-items: center;
+                padding-top: 4.9rem;
+                padding-bottom: 1rem;
+            }
+
+            .hero-copy {
+                max-width: 100%;
+            }
+
+            .hero-copy.fade-in.visible {
+                transform: translateY(clamp(0.55rem, 2vh, 1rem));
+            }
+
+            .hero-main-title {
+                max-width: 94vw;
+                font-size: clamp(1.72rem, 7.5vw, 2.55rem);
+                line-height: 1.24;
+                margin-bottom: 0.78rem;
+            }
+
+            .hero-title-line {
+                white-space: nowrap;
+            }
+
+            .hero-audience-pill {
+                border-radius: 16px;
+                padding: 0.5rem 0.72rem;
+                gap: 0.32rem;
+                font-size: clamp(0.76rem, 3.25vw, 0.9rem);
+                line-height: 1.45;
+                margin-bottom: 0.72rem;
+            }
+
+            .hero-description {
+                max-width: 92vw;
+                font-size: clamp(0.84rem, 3.35vw, 0.98rem);
+                line-height: 1.58;
+            }
+
+            .hero-features {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.62rem;
+                max-width: 92vw;
+                width: 100%;
+                margin-top: 1.15rem;
+                margin-left: 0;
+            }
+
+            .hero-feature,
+            .hero-feature:first-child,
+            .hero-feature:last-child {
+                padding: 0.54rem 0.44rem;
+                border: 1px solid rgba(255, 255, 255, 0.28);
+                border-radius: 12px;
+                background: rgba(0, 0, 0, 0.12);
+            }
+
+            .hero-feature__icon {
+                width: 34px;
+                height: 34px;
+                margin-bottom: 0.36rem;
+            }
+
+            .hero-feature__label {
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero-bg-image {
+                object-position: 80% center;
+            }
+
+            .hero-shell {
+                padding-top: 4.6rem;
+            }
+        }
+/* Clickable service details */
+        .service-trigger {
+            width: 100%;
+            min-height: 100%;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .service-trigger:focus-visible {
+            outline: 3px solid rgba(0, 212, 255, 0.45);
+            outline-offset: 4px;
+        }
+
+        .service-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 1.25rem;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 212, 255, 0.28);
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--accent-cyan);
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+        }
+
+
+        .detail-link {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 1.25rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .service-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .service-modal.active {
+            display: flex;
+        }
+
+        .service-modal__backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 8, 16, 0.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .service-modal__dialog {
+            position: relative;
+            width: min(760px, 100%);
+            max-height: min(760px, calc(100vh - 3rem));
+            overflow: auto;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(20, 29, 43, 0.98), rgba(30, 41, 54, 0.98));
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 70px rgba(0, 212, 255, 0.16);
+        }
+
+        .service-modal__close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 1px solid rgba(0, 212, 255, 0.24);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-dark);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .service-modal__eyebrow {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            letter-spacing: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-modal__dialog h3 {
+            padding-right: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            font-size: clamp(1.75rem, 4vw, 2.4rem);
+            line-height: 1.25;
+        }
+
+        .service-modal__dialog p {
+            color: var(--text-gray);
+            margin-bottom: 1.25rem;
+        }
+
+        .service-modal__list {
+            display: grid;
+            gap: 0.75rem;
+            margin: 1.25rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .service-modal__list li {
+            position: relative;
+            padding-left: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .service-modal__list li::before {
+            content: '';
+            position: absolute;
+            top: 0.75rem;
+            left: 0;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 999px;
+            background: var(--accent-gold);
+            box-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
+        }
+
+        .service-modal__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-modal__tags span {
+            padding: 0.45rem 0.75rem;
+            border: 1px solid rgba(0, 212, 255, 0.24);
+            border-radius: 999px;
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.07);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Knowledge Updates */
+        .insight-card,
+        .project-card {
+            background: linear-gradient(145deg, var(--bg-section) 0%, var(--dark-gray) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.16);
+            border-radius: 16px;
+            padding: 1.6rem;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card {
+            width: 100%;
+            min-height: 100%;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .insight-card::before,
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .insight-card:hover,
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 212, 255, 0.42);
+            box-shadow: 0 14px 42px rgba(0, 212, 255, 0.16);
+        }
+
+        .insight-card:hover::before,
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .insight-card:focus-visible {
+            outline: 3px solid rgba(0, 212, 255, 0.45);
+            outline-offset: 4px;
+        }
+
+        .update-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem 0.7rem;
+            border: 1px solid rgba(0, 212, 255, 0.24);
+            border-radius: 999px;
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.08);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .article-meta {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .project-card {
+            padding: 1.15rem;
+        }
+
+        .project-card time {
+            display: block;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .article-modal__body {
+            display: grid;
+            gap: 1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .article-modal__body h4 {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .article-modal__body ul {
+            list-style: none;
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .article-modal__body li {
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .article-modal__body li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.72rem;
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 999px;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+
+        .article-report-gallery {
+            margin-top: 1.75rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .article-report-gallery > h4 {
+            margin-top: 0.25rem;
+        }
+
+        .article-report-figure {
+            margin: 0;
+            padding: 0.8rem;
+            border: 1px solid rgba(0, 212, 255, 0.22);
+            border-radius: 18px;
+            background: rgba(8, 17, 32, 0.58);
+        }
+
+        .article-report-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            background: #081120;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .article-report-figure figcaption {
+            margin-top: 0.7rem;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 1180px) {
+            .desktop-menu {
+                display: none !important;
+            }
+
+            .hamburger {
+            display: flex !important;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.12);
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+            padding: 0;
+            appearance: none;
+        }
+
+            .mobile-menu {
+                display: block;
+                top: 72px;
+                max-height: calc(100svh - 72px);
+            }
+
+            nav .h-20 {
+                height: 72px;
+            }
+
+            .brand-logo-link {
+                gap: 0.55rem;
+            }
+
+            .brand-logo-link img {
+                height: 38px;
+                max-width: 186px;
+            }
+
+            .brand-logo-link span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .nav-link::after {
+                display: none;
+            }
+
+            .hero {
+                min-height: 560px;
+                height: min(100svh, 640px);
+                padding-top: 88px;
+                padding-bottom: 48px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.7rem, 7vw, 2.45rem);
+                line-height: 1.15;
+                max-width: 92vw;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero p {
+                font-size: clamp(0.98rem, 4vw, 1.2rem);
+                line-height: 1.55;
+                max-width: 90vw;
+            }
+
+            .hero-bg-video {
+                object-fit: cover;
+                object-position: center center;
+            }
+
+            .hero-cover {
+                background-size: cover;
+                background-position: center center;
+            }
+
+            .about-cover,
+            .global-map-cover {
+                min-height: auto;
+                background-size: 100% auto;
+                background-position: center top;
+                background-color: #050914;
+                padding-top: min(58vw, 340px);
+                padding-bottom: 4.5rem;
+                align-items: flex-start;
+            }
+
+            .about-cover {
+                background-image:
+                    linear-gradient(180deg, rgba(11, 17, 32, 0.18) 0%, rgba(11, 17, 32, 0.78) 44%, rgba(11, 17, 32, 0.98) 78%),
+                    url('assets/company-entrance.webp');
+            }
+
+            .global-map-cover {
+                background-image:
+                    linear-gradient(180deg, rgba(11, 17, 32, 0.12) 0%, rgba(11, 17, 32, 0.72) 48%, rgba(11, 17, 32, 0.96) 82%),
+                    url('assets/global-service-map.png');
+            }
+
+            .about-cover__content {
+                max-width: 100%;
+            }
+
+
+            .process-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2rem;
+            }
+
+            .process-list {
+                max-width: none;
+            }
+
+            .process-articles-card {
+                position: static;
+                width: 100%;
+            }
+            .global-map-cover .grid,
+            #services .grid,
+            #process .grid {
+                gap: 1.25rem;
+            }
+
+            .service-card,
+            .insight-card,
+            .project-card,
+            .advantage-item {
+                margin-bottom: 0;
+            }
+
+            .service-modal {
+                padding: 0.75rem;
+            }
+
+            .service-modal__dialog {
+                max-height: calc(100svh - 1.5rem);
+                border-radius: 16px;
+            }
+
+            .article-report-figure {
+                padding: 0.45rem;
+            }
+
+            .article-report-figure figcaption {
+                font-size: 0.82rem;
+            }
+
+            .advantage-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Kuse Branding */
+        .kuse-branding {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .kuse-branding:hover {
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .kuse-branding:hover svg {
+            transform: scale(1.1);
+        }
+    
+        /* Hero RWD final guard */
+        .hero.hero-cover {
+            height: 100svh;
+            max-height: 100svh;
+            min-height: 0;
+            padding: 0;
+        }
+
+        .hero.hero-cover .hero-shell {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .hero.hero-cover::before,
+        .hero.hero-cover::after {
+            display: none;
+        }
+
+        .hero.hero-cover .hero-main-title {
+            font-size: clamp(2.35rem, 3.35vw, 4.05rem);
+            line-height: 1.28;
+            max-width: none;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .hero.hero-cover .hero-title-line {
+            display: block;
+            white-space: nowrap;
+        }
+
+        .hero.hero-cover .hero-dot {
+            display: inline !important;
+        }
+
+        @media (max-width: 1400px) and (min-width: 1181px) {
+            .hero.hero-cover .hero-main-title {
+                font-size: clamp(2.2rem, 3vw, 3.55rem);
+                line-height: 1.24;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .hero.hero-cover .hero-copy {
+                max-width: min(590px, 68vw);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero.hero-cover .hero-main-title {
+                max-width: 94vw;
+                font-size: clamp(1.72rem, 7.5vw, 2.55rem);
+                line-height: 1.24;
+            }
+        }
+    
+        /* Crisp header logo */
+        .brand-logo-link .brand-mark-img {
+            width: auto;
+            height: clamp(40px, 3.9vw, 50px);
+            max-width: none;
+            object-fit: contain;
+            filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.62));
+            flex-shrink: 0;
+        }
+
+        .brand-logo-link .brand-wordmark {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+            color: #fff;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.76);
+            white-space: nowrap;
+        }
+
+        .brand-logo-link .brand-wordmark strong {
+            display: block;
+            font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+            font-size: clamp(1.08rem, 1.45vw, 1.42rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .brand-logo-link .brand-wordmark em {
+            display: block;
+            margin-top: 0.34rem;
+            font-style: normal;
+            font-size: clamp(0.72rem, 0.92vw, 0.9rem);
+            font-weight: 500;
+            letter-spacing: 0.44em;
+        }
+
+        @media (max-width: 768px) {
+            .brand-logo-link .brand-mark-img {
+                height: 38px;
+            }
+
+            .brand-logo-link .brand-wordmark {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="#home" class="brand-logo-link" aria-label="言碩科技首頁"><img src="assets/yanshuo-logo-lockup.png" alt="言碩科技 Logo"></a>
+                </div>
+                <div class="desktop-menu hidden md:flex space-x-1">
+                    <a href="#home" class="nav-link">首頁</a>
+                    <a href="#about" class="nav-link">關於我們</a>
+                    <a href="#services" class="nav-link">服務項目</a>
+                    <a href="insights.html" class="nav-link">專欄案例</a>
+                    <a href="#advantages" class="nav-link">技術優勢</a>
+                    <a href="vacuum-converter.html" class="nav-link">真空換算</a>
+                    <a href="#process" class="nav-link">合作流程</a>
+                    <a href="careers.html" class="nav-link">人才招募</a>
+                    <a href="#contact" class="nav-link">聯絡我們</a>
+                </div>
+                <button type="button" class="hamburger md:hidden" id="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" class="nav-link block py-2">首頁</a>
+            <a href="#about" class="nav-link block py-2">關於我們</a>
+            <a href="#services" class="nav-link block py-2">服務項目</a>
+            <a href="insights.html" class="nav-link block py-2">專欄案例</a>
+            <a href="#advantages" class="nav-link block py-2">技術優勢</a>
+            <a href="vacuum-converter.html" class="nav-link block py-2">真空換算</a>
+            <a href="#process" class="nav-link block py-2">合作流程</a>
+            <a href="careers.html" class="nav-link block py-2">人才招募</a>
+            <a href="#contact" class="nav-link block py-2">聯絡我們</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero hero-cover" aria-labelledby="hero-title">
+        <video class="hero-bg-image hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-vacuum-chamber-clean.png" aria-hidden="true">
+            <source src="assets/hero-cover-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="hero-copy fade-in">
+                <h1 id="hero-title" class="hero-main-title">
+                    <span class="hero-title-line">真空<span class="hero-dot">・</span>電漿<span class="hero-dot">・</span>技術</span>
+                    <span class="hero-title-line">打造穩定可靠的製程系統</span>
+                </h1>
+                <div class="hero-audience-pill">專精於<span>｜</span>鍍膜廠・半導體・研究院・PCB 產業</div>
+                <p class="hero-description">
+                    從真空腔體設計、電漿設備開發到幫浦維修保養，<br>
+                    提供專業、穩定、值得信賴的整合服務。
+                </p>
+                <div class="hero-features" aria-label="服務重點">
+                    <div class="hero-feature">
+                        <span class="hero-feature__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="14"></circle><circle cx="32" cy="34" r="8"></circle><path d="M22 18h20M25 12h14M18 22l-5-5M46 22l5-5M18 46l-5 5M46 46l5 5M32 6v6M32 56v4"></path><path d="M20 34h-8M52 34h-8M24 24l-5-5M40 24l5-5M24 44l-5 5M40 44l5 5"></path></svg></span>
+                        <span class="hero-feature__label">真空設備</span>
+                    </div>
+                    <div class="hero-feature">
+                        <span class="hero-feature__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l24 24-24 24L8 32 32 8z"></path><path d="M16 33c9-12 23-12 32 0M16 33c9 10 23 10 32 0"></path><path d="M32 16v9M32 40v8M24 30l8-5 8 5-8 5-8-5z"></path></svg></span>
+                        <span class="hero-feature__label">電漿技術</span>
+                    </div>
+                    <div class="hero-feature">
+                        <span class="hero-feature__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="25" width="27" height="20" rx="3"></rect><circle cx="43" cy="35" r="8"></circle><circle cx="43" cy="35" r="4"></circle><path d="M6 29h7M6 41h7M20 20h14M20 50h14M40 28h10M40 42h10M51 31h6v8h-6"></path><path d="M18 25v-6M35 25v-6"></path></svg></span>
+                        <span class="hero-feature__label">幫浦維修</span>
+                    </div>
+                    <div class="hero-feature">
+                        <span class="hero-feature__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 37v-8c0-9 6-16 15-16s15 7 15 16v8"></path><rect x="10" y="32" width="9" height="15" rx="4"></rect><rect x="45" y="32" width="9" height="15" rx="4"></rect><path d="M45 47c-3 6-8 9-15 9h-6"></path><path d="M24 56h-6M24 13c2-3 5-5 8-5s6 2 8 5"></path></svg></span>
+                        <span class="hero-feature__label">技術支援</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="about-cover py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="about-cover__content fade-in">
+                <span class="about-cover__label">臺南歸仁服務據點</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-dark);">關於言碩科技</h2>
+                <div class="w-24 h-1 mb-8" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));"></div>
+                <p class="text-lg md:text-xl leading-relaxed mb-6" style="color: var(--text-gray);">
+                    言碩科技專注於真空鍍膜與電漿設備的設計、製作與開發，擁有十幾年豐富的產業經驗。我們提供從系統設計、設備製作、維修改造到零件供應的一站式服務，協助客戶提升生產效率與設備穩定性。
+                </p>
+                <p class="text-lg md:text-xl leading-relaxed" style="color: var(--text-gray);">
+                    以臺南歸仁作為服務據點，並延伸至越南、馬來西亞等區域，提供即時、可靠且務實的設備支援。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20" style="background: var(--bg-section);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-dark);">服務項目</h2>
+                <div class="w-24 h-1 mx-auto mb-8" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));"></div>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--text-gray);">
+                    從真空鍍膜設備、電漿設備到幫浦維修與設備整修，提供完整且可延伸的真空設備專業服務。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <button type="button" class="service-card service-trigger fade-in" data-service="coating-system">
+                    <div class="service-index">01</div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-dark);">真空鍍膜系統設計與製作</h3>
+                    <p class="mb-4" style="color: var(--text-gray);">
+                        規劃 PVD / CVD 真空鍍膜設備，依製程需求打造穩定、可維護的生產系統。
+                    </p>
+                    <div class="text-sm font-semibold" style="color: var(--accent-cyan);">適用 R2R、Inline、Batch 等設備型式</div>
+                    <span class="detail-link">查看詳細內容 →</span>
+                </button>
+
+                <button type="button" class="service-card service-trigger fade-in" data-service="plasma-cleaning" style="animation-delay: 0.1s;">
+                    <div class="service-index">02</div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-dark);">電漿清潔代工</h3>
+                    <p class="mb-4" style="color: var(--text-gray);">
+                        提供大氣電漿與真空電漿清潔、活化代工，改善表面附著與後續製程穩定性。
+                    </p>
+                    <div class="text-sm font-semibold" style="color: var(--accent-cyan);">適合黏著、塗佈、鍍膜與印刷前處理</div>
+                    <span class="detail-link">查看詳細內容 →</span>
+                </button>
+
+                <button type="button" class="service-card service-trigger fade-in" data-service="plasma-equipment" style="animation-delay: 0.2s;">
+                    <div class="service-index">03</div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-dark);">電漿設備設計與開發</h3>
+                    <p class="mb-4" style="color: var(--text-gray);">
+                        提供大氣電漿與真空電漿設備設計，配合表面處理、清潔與活化需求。
+                    </p>
+                    <div class="text-sm font-semibold" style="color: var(--accent-cyan);">整合製程、腔體、電源與控制系統</div>
+                    <span class="detail-link">查看詳細內容 →</span>
+                </button>
+
+                <button type="button" class="service-card service-trigger fade-in" data-service="retrofit" style="animation-delay: 0.3s;">
+                    <div class="service-index">04</div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-dark);">設備維修改造與升級</h3>
+                    <p class="mb-4" style="color: var(--text-gray);">
+                        針對二手真空設備、鍍膜設備與電漿設備進行整修、改造、移機與裝機。
+                    </p>
+                    <div class="text-sm font-semibold" style="color: var(--accent-cyan);">延長設備壽命並提升製程穩定度</div>
+                    <span class="detail-link">查看詳細內容 →</span>
+                </button>
+
+                <button type="button" class="service-card service-trigger fade-in" data-service="pump-service" style="animation-delay: 0.4s;">
+                    <div class="service-index">05</div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-dark);">真空幫浦維修與保養</h3>
+                    <p class="mb-4" style="color: var(--text-gray);">
+                        提供真空幫浦檢修、保養、異常排查與備品建議，降低設備停機風險。
+                    </p>
+                    <div class="text-sm font-semibold" style="color: var(--accent-cyan);">支援例行保養與故障維修</div>
+                    <span class="detail-link">查看詳細內容 →</span>
+                </button>
+
+                <button type="button" class="service-card service-trigger fade-in" data-service="parts-leak" style="animation-delay: 0.5s;">
+                    <div class="service-index">06</div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-dark);">零件供應、移機裝機與測漏</h3>
+                    <p class="mb-4" style="color: var(--text-gray);">
+                        供應真空零件、二手電源供應器與幫浦，並提供設備移機、裝機與氦氣測漏。
+                    </p>
+                    <div class="text-sm font-semibold" style="color: var(--accent-cyan);">支援 RF / MF / DC 電源與真空元件需求</div>
+                    <span class="detail-link">查看詳細內容 →</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="service-modal" id="serviceModal" aria-hidden="true">
+        <div class="service-modal__backdrop" data-service-close></div>
+        <div class="service-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+            <button type="button" class="service-modal__close" data-service-close aria-label="關閉詳細內容">&times;</button>
+            <div class="service-modal__eyebrow" id="serviceModalEyebrow">Service Detail</div>
+            <h3 id="serviceModalTitle"></h3>
+            <p id="serviceModalSummary"></p>
+            <ul class="service-modal__list" id="serviceModalList"></ul>
+            <div class="service-modal__tags" id="serviceModalTags"></div>
+        </div>
+    </div>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="py-20" style="background: var(--bg-dark);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-dark);">技術優勢</h2>
+                <div class="w-24 h-1 mx-auto mb-8" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));"></div>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--text-gray);">
+                    專業團隊與豐富經驗，為您提供最可靠的服務
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="advantage-item fade-in">
+                    <div class="advantage-number">10+</div>
+                    <h3 class="text-xl font-bold mt-4 mb-2" style="color: var(--text-dark);">年產業經驗</h3>
+                    <p style="color: var(--text-gray);">深耕真空與電漿設備領域</p>
+                </div>
+
+                <div class="advantage-item fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-dark);">一站式整合服務</h3>
+                    <p style="color: var(--text-gray);">從設計到售後全程支援</p>
+                </div>
+
+                <div class="advantage-item fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-dark);">客製化設計能力</h3>
+                    <p style="color: var(--text-gray);">量身打造最適合的解決方案</p>
+                </div>
+
+                <div class="advantage-item fade-in" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4">🌏</div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-dark);">跨國服務據點</h3>
+                    <p style="color: var(--text-gray);">台灣、越南、馬來西亞</p>
+                </div>
+
+                <div class="advantage-item fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-4xl mb-4">👥</div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-dark);">專業維修團隊</h3>
+                    <p style="color: var(--text-gray);">經驗豐富的技術人員</p>
+                </div>
+
+                <div class="advantage-item fade-in" style="animation-delay: 0.5s;">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-dark);">快速技術支援</h3>
+                    <p style="color: var(--text-gray);">即時回應客戶需求</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Service Section -->
+    <section id="global" class="global-map-cover py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">國際服務據點</h2>
+                <div class="w-24 h-1 mx-auto mb-8" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));"></div>
+                <p class="text-lg text-gray-200 max-w-3xl mx-auto">
+                    提供跨國設備服務與技術支援，協助客戶提升設備穩定性與生產效率
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="global-location-card text-center p-8 backdrop-blur-sm rounded-2xl fade-in">
+                    <div class="text-5xl mb-4">🇹🇼</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">台灣總部</h3>
+                    <p class="text-gray-200">Taiwan Headquarters</p>
+                </div>
+
+                <div class="global-location-card text-center p-8 backdrop-blur-sm rounded-2xl fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-5xl mb-4">🇻🇳</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">越南辦事處</h3>
+                    <p class="text-gray-200">Vietnam Office</p>
+                </div>
+
+                <div class="global-location-card text-center p-8 backdrop-blur-sm rounded-2xl fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-5xl mb-4">🇲🇾</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">馬來西亞辦事處</h3>
+                    <p class="text-gray-200">Malaysia Office</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20" style="background: var(--bg-section);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-dark);">合作流程</h2>
+                <div class="w-24 h-1 mx-auto mb-8" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));"></div>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--text-gray);">
+                    專業流程確保每個項目順利進行
+                </p>
+            </div>
+
+            <div class="process-layout">
+                <div class="process-list">
+                    <div class="process-step mb-12 fade-in">
+                        <div class="step-number">1</div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--text-dark);">需求洽談</h3>
+                        <p class="text-lg" style="color: var(--text-gray);">深入了解客戶需求，提供初步技術諮詢與建議</p>
+                    </div>
+
+                    <div class="process-step mb-12 fade-in" style="animation-delay: 0.1s;">
+                        <div class="step-number">2</div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--text-dark);">技術評估</h3>
+                        <p class="text-lg" style="color: var(--text-gray);">專業團隊進行現場評估，分析技術可行性與成本效益</p>
+                    </div>
+
+                    <div class="process-step mb-12 fade-in" style="animation-delay: 0.2s;">
+                        <div class="step-number">3</div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--text-dark);">方案規劃</h3>
+                        <p class="text-lg" style="color: var(--text-gray);">提供詳細的技術方案與報價，確保符合客戶期望</p>
+                    </div>
+
+                    <div class="process-step mb-12 fade-in" style="animation-delay: 0.3s;">
+                        <div class="step-number">4</div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--text-dark);">設備製作/維修/改造</h3>
+                        <p class="text-lg" style="color: var(--text-gray);">依據方案執行設備製作、維修或改造工程</p>
+                    </div>
+
+                    <div class="process-step mb-12 fade-in" style="animation-delay: 0.4s;">
+                        <div class="step-number">5</div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--text-dark);">安裝測試</h3>
+                        <p class="text-lg" style="color: var(--text-gray);">專業安裝與全面測試，確保設備正常運作</p>
+                    </div>
+
+                    <div class="process-step fade-in" style="animation-delay: 0.5s;">
+                        <div class="step-number">6</div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: var(--text-dark);">售後服務</h3>
+                        <p class="text-lg" style="color: var(--text-gray);">提供長期技術支援與維護服務，確保設備穩定運行</p>
+                    </div>
+                </div>
+
+                <aside class="process-articles-card fade-in" style="animation-delay: 0.2s;" aria-label="其他專欄">
+                    <h3>其他專欄</h3>
+                    <div class="process-article-list">
+                        <a class="process-article-link" href="articles/pvd.html">何謂 PVD？</a>
+                        <a class="process-article-link" href="articles/cvd.html">何謂 CVD？</a>
+                        <a class="process-article-link" href="articles/dlc.html">何謂 DLC？</a>
+                        <a class="process-article-link" href="articles/vacuum-pump-selection.html">如何選用幫浦？</a>
+                        <a class="process-article-link" href="articles/leak-rate.html">何謂漏率？真空系統漏氣該怎麼判斷？</a>
+                        <a class="process-article-link" href="articles/gas-ballast.html">何謂氣鎮？真空幫浦為什麼需要 Gas Ballast？</a>
+                        <a class="process-article-link" href="articles/vacuum-pump-troubleshooting.html">真空幫浦抽不下去，常見原因有哪些？</a>
+                    </div>
+                    <a class="process-article-cta" href="insights.html">查看全部專欄</a>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20" style="background: var(--bg-section);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-dark);">聯絡我們</h2>
+                <div class="w-24 h-1 mx-auto mb-8" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));"></div>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--text-gray);">
+                    歡迎來信或來電洽詢合作
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <form class="space-y-6" action="https://formsubmit.co/yenshuoh@gmail.com" method="POST" data-contact-form>
+                        <input type="hidden" name="_subject" value="言碩科技網站表單詢問">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none;">
+                        <div>
+                            <label class="block font-semibold mb-2" style="color: var(--text-dark);">姓名 *</label>
+                            <input type="text" name="name" required class="form-input" placeholder="請輸入您的姓名" autocomplete="name">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" style="color: var(--text-dark);">公司名稱</label>
+                            <input type="text" name="company" class="form-input" placeholder="請輸入公司名稱" autocomplete="organization">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" style="color: var(--text-dark);">聯絡電話 *</label>
+                            <input type="tel" name="phone" required class="form-input" placeholder="請輸入聯絡電話" autocomplete="tel">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" style="color: var(--text-dark);">Email *</label>
+                            <input type="email" name="email" required class="form-input" placeholder="請輸入 Email" autocomplete="email">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" style="color: var(--text-dark);">需求說明 *</label>
+                            <textarea name="message" required class="form-input" rows="5" placeholder="請描述您的需求或想詢問的問題"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button w-full">送出訊息</button>
+                    </form>
+                </div>
+
+                <!-- Company Info & Map -->
+                <div class="fade-in" style="animation-delay: 0.2s;">
+                    <div class="rounded-2xl p-8 mb-8" style="background: linear-gradient(145deg, var(--bg-section), var(--dark-gray)); border: 1px solid rgba(0, 212, 255, 0.15); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);">
+                        <h3 class="text-2xl font-bold mb-6" style="color: var(--text-dark);">公司資訊</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">📍</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--text-dark);">地址</p>
+                                    <p style="color: var(--text-gray);">臺南市歸仁區文化街三段339號</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">☎</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--text-dark);">電話</p>
+                                    <p style="color: var(--text-gray);"><a href="tel:062306498" class="footer-link">06 230 6498</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">📧</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--text-dark);">Email</p>
+                                    <p style="color: var(--text-gray);"><a href="mailto:yenshuoh@gmail.com" class="footer-link">yenshuoh@gmail.com</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">⏰</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--text-dark);">營業時間</p>
+                                    <p style="color: var(--text-gray);">周一至周五 8:30-17:30</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe title="言碩科技位置地圖" src="https://www.google.com/maps?q=%E8%87%BA%E5%8D%97%E5%B8%82%E6%AD%B8%E4%BB%81%E5%8D%80%E6%96%87%E5%8C%96%E8%A1%97%E4%B8%89%E6%AE%B5339%E8%99%9F&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">言碩科技</h3>
+                    <p class="leading-relaxed" style="color: var(--text-gray);">
+                        真空設備專業服務<br>
+                        專業、可靠、務實、合作、成長
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">快速連結</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="footer-link">關於我們</a></li>
+                        <li><a href="#services" class="footer-link">服務項目</a></li>
+                        <li><a href="insights.html" class="footer-link">專欄案例</a></li>
+                        <li><a href="careers.html" class="footer-link">人才招募</a></li>
+                        <li><a href="#advantages" class="footer-link">技術優勢</a></li>
+                        <li><a href="#contact" class="footer-link">聯絡我們</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">服務項目</h4>
+                    <ul class="space-y-2" style="color: var(--text-gray);">
+                        <li>真空鍍膜系統</li>
+                        <li>電漿設備</li>
+                        <li>設備維修改造</li>
+                        <li>幫浦維修</li>
+                        <li>真空零件</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center" style="border-top: 1px solid rgba(0, 212, 255, 0.2);">
+                <p class="text-sm" style="color: var(--text-gray);">
+                    © 2026 言碩科技 Yen Shuoh Tech Co., LTD. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Animation
+        window.addEventListener(`load`, () => {
+            setTimeout(() => {
+                document.getElementById(`loader`).classList.add(`hidden`);
+            }, 1000);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById(`navbar`);
+        window.addEventListener(`scroll`, () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add(`scrolled`);
+            } else {
+                navbar.classList.remove(`scrolled`);
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById(`hamburger`);
+        const mobileMenu = document.getElementById(`mobileMenu`);
+        
+        if (hamburger && mobileMenu) {
+            hamburger.addEventListener(`click`, () => {
+                const isOpen = mobileMenu.classList.toggle(`active`);
+                hamburger.classList.toggle(`active`, isOpen);
+                hamburger.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+            });
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll(`.mobile-menu .nav-link`).forEach(link => {
+                link.addEventListener(`click`, () => {
+                    mobileMenu.classList.remove(`active`);
+                    hamburger.classList.remove(`active`);
+                    hamburger.setAttribute(`aria-expanded`, `false`);
+                });
+            });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll(`a[href^="#"]`).forEach(anchor => {
+            anchor.addEventListener(`click`, function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute(`href`));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: `smooth`
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: `0px 0px -50px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(`visible`);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.fade-in`).forEach(element => {
+            observer.observe(element);
+        });
+
+
+
+        // Service detail modal
+        const serviceDetails = {
+            'coating-system': {
+                eyebrow: 'PVD / CVD｜R2R｜Inline｜Batch',
+                title: '真空鍍膜系統設計與製作',
+                summary: '依照製程、產能與現場條件規劃真空鍍膜設備，從設備配置到後續維護都以穩定運轉為核心。',
+                list: [
+                    '提供 PVD、CVD 真空鍍膜設備設計與製作',
+                    '可依需求規劃 R2R 捲對捲、Inline 連續式與 Batch 批次式系統',
+                    '整合腔體、真空幫浦、電源、控制與周邊模組',
+                    '協助既有製程導入、設備調整與後續維護規劃'
+                ],
+                tags: ['真空鍍膜', '設備設計', '製程整合', '客製化設備']
+            },
+            'plasma-cleaning': {
+                eyebrow: '大氣電漿｜真空電漿｜表面清潔活化',
+                title: '電漿清潔代工',
+                summary: '針對工件表面的有機污染、油膜、水氣與低表面能問題，透過電漿清潔與表面活化提升後續製程品質。',
+                list: [
+                    '提供大氣電漿與真空電漿清潔、活化代工服務',
+                    '協助去除微量有機污染，改善表面能、親水性與附著表現',
+                    '適用於鍍膜、黏著、塗佈、印刷與包覆等製程前處理',
+                    '可依材料、尺寸、批量與潔淨需求規劃測試條件與處理流程'
+                ],
+                tags: ['電漿清潔', '表面活化', '前處理', '代工服務']
+            },
+            'plasma-equipment': {
+                eyebrow: '大氣電漿｜真空電漿｜表面處理',
+                title: '電漿設備設計與開發',
+                summary: '針對清潔、活化、改質與表面處理需求，設計可與產線搭配的電漿設備方案。',
+                list: [
+                    '提供大氣電漿與真空電漿設備設計',
+                    '可依材料、工件尺寸與節拍規劃設備配置',
+                    '整合電源、氣體、腔體與控制介面',
+                    '支援設備維修、保養、改造與製程調整'
+                ],
+                tags: ['電漿設備', '表面活化', '設備開發', '製程改善']
+            },
+            retrofit: {
+                eyebrow: '二手設備｜整修｜改造｜升級',
+                title: '設備維修改造與升級',
+                summary: '針對既有真空設備與電漿設備進行故障排查、整修、控制升級與產線導入支援。',
+                list: [
+                    '二手真空設備整修、改造、買賣與性能恢復',
+                    '真空鍍膜設備與電漿設備維修保養',
+                    '協助設備移機、裝機、測試與現場復機',
+                    '依實際需求改善控制、人機介面與周邊模組'
+                ],
+                tags: ['設備整修', '設備改造', '移機裝機', '產線支援']
+            },
+            'pump-service': {
+                eyebrow: 'Pump Maintenance｜檢修｜保養',
+                title: '真空幫浦維修與保養',
+                summary: '透過定期保養與故障檢修，維持真空系統穩定度並降低非預期停機成本。',
+                list: [
+                    '真空幫浦檢修、保養與異常排查',
+                    '協助判斷真空度不足、噪音、溫升與漏油等問題',
+                    '提供備品、耗材與保養週期建議',
+                    '可搭配設備巡檢與真空系統改善服務'
+                ],
+                tags: ['幫浦維修', '定期保養', '故障排查', '停機降低']
+            },
+            'parts-leak': {
+                eyebrow: '真空零件｜二手設備｜氦氣測漏',
+                title: '零件供應、移機裝機與測漏',
+                summary: '提供真空設備周邊零件與現場服務，補足客戶在維修、升級與設備建置上的需求。',
+                list: [
+                    '供應真空元件、二手幫浦、RF / MF / DC 電源供應器等零件',
+                    '提供二手電源供應器與真空零件買賣維修',
+                    '支援真空設備移機、裝機、現場定位與復機測試',
+                    '提供氦氣測漏服務，協助找出漏點並改善真空穩定度'
+                ],
+                tags: ['零件供應', '測漏服務', '二手設備', '現場支援']
+            }
+        };
+
+        const serviceModal = document.getElementById('serviceModal');
+        const serviceModalTitle = document.getElementById('serviceModalTitle');
+        const serviceModalEyebrow = document.getElementById('serviceModalEyebrow');
+        const serviceModalSummary = document.getElementById('serviceModalSummary');
+        const serviceModalList = document.getElementById('serviceModalList');
+        const serviceModalTags = document.getElementById('serviceModalTags');
+
+        function openServiceDetail(key) {
+            const item = serviceDetails[key];
+            if (!item || !serviceModal) return;
+            serviceModalEyebrow.textContent = item.eyebrow;
+            serviceModalTitle.textContent = item.title;
+            serviceModalSummary.textContent = item.summary;
+            serviceModalList.innerHTML = item.list.map(detail => `<li>${detail}</li>`).join('');
+            serviceModalTags.innerHTML = item.tags.map(tag => `<span>${tag}</span>`).join('');
+            serviceModal.classList.add('active');
+            serviceModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeServiceDetail() {
+            if (!serviceModal) return;
+            serviceModal.classList.remove('active');
+            serviceModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-service]').forEach(card => {
+            card.addEventListener('click', () => openServiceDetail(card.dataset.service));
+        });
+
+        document.querySelectorAll('[data-service-close]').forEach(button => {
+            button.addEventListener('click', closeServiceDetail);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeServiceDetail();
+        });
+
+        const articleDetails = {
+            pvd: {
+                eyebrow: '專題報告｜Physical Vapor Deposition',
+                title: '何謂 PVD？',
+                summary: '',
+                visualOnly: true,
+                body: [],
+                visuals: [
+                    { src: 'assets/pvd-report/pvd-report-01.png', alt: '何謂 PVD 專題報告封面', caption: '01｜何謂 PVD？物理氣相沉積' },
+                    { src: 'assets/pvd-report/pvd-report-02.png', alt: 'PVD 核心定義圖解', caption: '02｜一句話理解 PVD' },
+                    { src: 'assets/pvd-report/pvd-report-03.png', alt: 'PVD 為什麼需要真空圖解', caption: '03｜為什麼需要真空' },
+                    { src: 'assets/pvd-report/pvd-report-04.png', alt: 'PVD 設備剖面圖解', caption: '04｜一台 PVD 設備在做什麼' },
+                    { src: 'assets/pvd-report/pvd-report-05.png', alt: 'PVD 三條主要路線圖解', caption: '05｜蒸發、濺鍍與電弧' },
+                    { src: 'assets/pvd-report/pvd-report-06.png', alt: 'PVD 關鍵參數圖解', caption: '06｜PVD 的關鍵參數' },
+                    { src: 'assets/pvd-report/pvd-report-07.png', alt: 'PVD 膜層功能與種類圖解', caption: '07｜PVD 可以鍍出什麼' }
+                ],
+                tags: ['PVD', '物理氣相沉積', '真空鍍膜', '薄膜製程', '設備觀念']
+            },
+            cvd: {
+                eyebrow: 'CVD｜Chemical Vapor Deposition',
+                title: '何謂 CVD？',
+                summary: 'CVD 是化學氣相沉積，透過反應氣體在工件表面生成膜層，適合追求覆蓋性與特殊膜層特性的應用。',
+                body: [
+                    { heading: '基本概念', items: ['將反應氣體導入腔體，在特定溫度、壓力或電漿條件下產生化學反應。', '反應後的固態材料沉積在工件表面，形成均勻且具有特定功能的膜層。'] },
+                    { heading: '常見應用', items: ['高硬度、耐磨、耐腐蝕與功能性保護膜。', '需要較佳覆蓋性或複雜形貌包覆能力的零件。', '半導體、工具、精密零件與表面改質。'] },
+                    { heading: '評估重點', items: ['製程溫度是否符合工件材料限制。', '氣體安全、排氣處理與設備維護需求。', '膜層均勻性、附著力與量產成本。'] }
+                ],
+                tags: ['CVD', '化學氣相沉積', '功能膜', '表面改質']
+            },
+            dlc: {
+                eyebrow: 'DLC｜Diamond-Like Carbon',
+                title: '何謂 DLC？',
+                summary: 'DLC 是類鑽碳膜，具備高硬度、低摩擦係數與良好化學穩定性，常用於耐磨與滑動零件。',
+                body: [
+                    { heading: '基本概念', items: ['DLC 膜層主要由碳組成，兼具類似鑽石的硬度與類似石墨的低摩擦特性。', '可透過不同鍍膜技術調整膜層硬度、應力、厚度與摩擦表現。'] },
+                    { heading: '常見應用', items: ['刀具、模具、精密機構與滑動零件。', '需要降低磨耗、降低摩擦或提升表面壽命的產品。', '部分外觀件、醫療或特殊功能零件也會評估 DLC 膜層。'] },
+                    { heading: '評估重點', items: ['基材硬度、表面粗糙度與前處理品質。', '膜層厚度、內應力與附著力是否符合使用條件。', '實際載荷、摩擦環境、潤滑條件與清潔需求。'] }
+                ],
+                tags: ['DLC', '類鑽碳膜', '耐磨', '低摩擦']
+            },
+            pump: {
+                eyebrow: 'Vacuum Pump Selection',
+                title: '如何選用幫浦？',
+                summary: '幫浦選型不是只看抽速，還要一起評估目標真空度、製程氣體、腔體大小、污染風險與維護成本。',
+                body: [
+                    { heading: '先確認製程需求', items: ['目標真空度與到達時間。', '腔體體積、管路配置與可能漏氣量。', '製程中是否有粉塵、油氣、水氣、腐蝕性或可燃氣體。'] },
+                    { heading: '常見配置方向', items: ['粗抽階段可依需求選用乾式幫浦、油式旋片幫浦或其他前級幫浦。', '高真空需求常搭配渦輪分子幫浦、擴散幫浦或其他高真空設備。', '量產設備需考慮備援、保養週期與停機成本。'] },
+                    { heading: '選型注意事項', items: ['抽速需搭配管徑與有效傳導率，不是幫浦越大就一定越好。', '油汙染敏感製程應優先評估乾式或低污染配置。', '後續保養、耗材、維修便利性與現場空間也要納入評估。'] }
+                ],
+                tags: ['真空幫浦', '設備選型', '真空系統', '維護成本']
+            }
+        };
+
+        const articleModal = document.getElementById('articleModal');
+        const articleModalTitle = document.getElementById('articleModalTitle');
+        const articleModalEyebrow = document.getElementById('articleModalEyebrow');
+        const articleModalSummary = document.getElementById('articleModalSummary');
+        const articleModalBody = document.getElementById('articleModalBody');
+        const articleModalTags = document.getElementById('articleModalTags');
+
+        function openArticleDetail(key) {
+            const item = articleDetails[key];
+            if (!item || !articleModal) return;
+            articleModalEyebrow.textContent = item.eyebrow;
+            articleModalTitle.textContent = item.title;
+            articleModalSummary.textContent = item.summary;
+            articleModalEyebrow.style.display = item.visualOnly ? 'none' : '';
+            articleModalTitle.style.display = item.visualOnly ? 'none' : '';
+            articleModalSummary.style.display = item.visualOnly || !item.summary ? 'none' : '';
+            const articleBodyHtml = item.body.map(section => `
+                <section>
+                    <h4>${section.heading}</h4>
+                    <ul>${section.items.map(point => `<li>${point}</li>`).join('')}</ul>
+                </section>
+            `).join('');
+            const articleVisualHtml = item.visuals ? `
+                <section class="article-report-gallery" aria-label="${item.title}">
+                    ${item.visuals.map(visual => `
+                        <figure class="article-report-figure">
+                            <img src="${visual.src}" alt="${visual.alt}" loading="lazy">
+                            <figcaption>${visual.caption}</figcaption>
+                        </figure>
+                    `).join('')}
+                </section>
+            ` : '';
+            articleModalBody.innerHTML = articleBodyHtml + articleVisualHtml;
+            articleModalTags.innerHTML = item.tags.map(tag => `<span>${tag}</span>`).join('');
+            articleModal.classList.add('active');
+            articleModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleDetail() {
+            if (!articleModal) return;
+            articleModal.classList.remove('active');
+            articleModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-article]').forEach(card => {
+            card.addEventListener('click', () => openArticleDetail(card.dataset.article));
+        });
+
+        document.querySelectorAll('[data-article-close]').forEach(button => {
+            button.addEventListener('click', closeArticleDetail);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeArticleDetail();
+        });
+
+
+        // Contact Form Submit State
+        const contactForm = document.querySelector('[data-contact-form]');
+        if (contactForm) {
+            contactForm.addEventListener('submit', () => {
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                if (submitButton) {
+                    submitButton.textContent = '送出中...';
+                    submitButton.disabled = true;
+                }
+            });
+        }
+
+        // Add initial visible class to hero elements
+        setTimeout(() => {
+            document.querySelectorAll(`.hero .fade-in`).forEach(element => {
+                element.classList.add(`visible`);
+            });
+        }, 200);
+    </script>
+
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+</body>
+</html>
+

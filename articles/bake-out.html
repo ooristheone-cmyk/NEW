@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真空腔體為什麼要烘烤？水氣對真空有什麼影響？ | 言碩科技技術專欄</title>
+    <meta name="description" content="真空腔體為什麼要烘烤？說明水氣吸附、抽氣拖尾、Bake Out 目的與現場注意事項。">
+    <meta name="keywords" content="Bake Out,真空腔體烘烤,水氣,抽氣拖尾">
+    <meta property="og:title" content="真空腔體為什麼要烘烤？水氣對真空有什麼影響？ | 言碩科技">
+    <meta property="og:description" content="真空腔體為什麼要烘烤？說明水氣吸附、抽氣拖尾、Bake Out 目的與現場注意事項。">
+    <meta property="og:type" content="article">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0B1120;
+            --accent-cyan: #00D4FF;
+            --accent-gold: #FFB800;
+            --text-dark: #E8EDF4;
+            --text-gray: #A8B2C1;
+            --bg-dark: #0F1825;
+            --bg-section: #141D2B;
+            --dark-gray: #1E2936;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--text-dark);
+            background:
+                radial-gradient(circle at 12% 12%, rgba(0, 212, 255, 0.12), transparent 34rem),
+                linear-gradient(180deg, #0B1120 0%, #0F1825 42%, #101827 100%);
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(6, 12, 24, 0.72);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-inner {
+            width: min(1120px, calc(100% - 2rem));
+            margin: 0 auto;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+        }
+
+        .brand img {
+            width: 176px;
+            max-width: 38vw;
+            display: block;
+            filter: drop-shadow(0 5px 18px rgba(0, 0, 0, 0.35));
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.88);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .article-hero {
+            width: min(1040px, calc(100% - 2rem));
+            margin: 0 auto;
+            padding: 4.8rem 0 2.4rem;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            gap: 0.45rem;
+            align-items: center;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            color: var(--accent-gold);
+            border: 1px solid rgba(255,184,0,0.28);
+            background: rgba(255,184,0,0.08);
+            border-radius: 999px;
+            padding: 0.38rem 0.78rem;
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin-bottom: 1.1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 5vw, 4rem);
+            line-height: 1.18;
+            letter-spacing: 0;
+            max-width: 900px;
+            text-shadow: 0 4px 22px rgba(0,0,0,0.5);
+        }
+
+        .lead {
+            max-width: 820px;
+            margin-top: 1.1rem;
+            font-size: clamp(1rem, 2.4vw, 1.18rem);
+            color: var(--text-gray);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag-list span {
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0,212,255,0.25);
+            background: rgba(0,212,255,0.08);
+            border-radius: 999px;
+            padding: 0.38rem 0.7rem;
+            font-size: 0.86rem;
+        }
+
+        .article-wrap {
+            width: min(1040px, calc(100% - 2rem));
+            margin: 0 auto 4rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .article-content {
+            background: linear-gradient(145deg, rgba(20, 29, 43, 0.94), rgba(30, 41, 54, 0.86));
+            border: 1px solid rgba(0, 212, 255, 0.16);
+            border-radius: 18px;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            box-shadow: 0 22px 70px rgba(0,0,0,0.2);
+        }
+
+        .article-section + .article-section,
+        .report-gallery {
+            margin-top: 1.6rem;
+        }
+
+        .article-section h2 {
+            font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+            margin-bottom: 0.7rem;
+            color: #fff;
+        }
+
+        .article-section ul {
+            list-style: none;
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .article-section li {
+            position: relative;
+            padding-left: 1.2rem;
+            color: var(--text-gray);
+        }
+
+        .article-section li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.76rem;
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(0,212,255,0.45);
+        }
+
+        .report-gallery {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .report-gallery figure {
+            margin: 0;
+            padding: 0.75rem;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(0,212,255,0.14);
+        }
+
+        .report-gallery img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .report-gallery figcaption {
+            color: var(--text-gray);
+            font-size: 0.92rem;
+            margin-top: 0.55rem;
+        }
+
+        .side-card {
+            position: sticky;
+            top: 96px;
+            border-radius: 16px;
+            padding: 1.1rem;
+            background: rgba(20,29,43,0.72);
+            border: 1px solid rgba(0,212,255,0.16);
+        }
+
+        .side-card h2 {
+            font-size: 1.08rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .side-card a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-gray);
+            padding: 0.55rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .side-card a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .cta-row {
+            width: min(1040px, calc(100% - 2rem));
+            margin: 0 auto 4.5rem;
+            padding: 1.4rem;
+            border-radius: 18px;
+            border: 1px solid rgba(0,212,255,0.18);
+            background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(255,184,0,0.08));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cta-row a {
+            text-decoration: none;
+            font-weight: 800;
+            color: var(--primary-dark);
+            background: linear-gradient(135deg, var(--accent-cyan), #5ee7ff);
+            border-radius: 999px;
+            padding: 0.75rem 1.05rem;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(168,178,193,0.82);
+            border-top: 1px solid rgba(0,212,255,0.14);
+            padding: 2rem 1rem;
+        }
+
+        @media (max-width: 820px) {
+            .nav-inner {
+                min-height: auto;
+                padding: 0.75rem 0;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: flex-start;
+                gap: 0.75rem;
+            }
+
+            .article-hero {
+                padding-top: 2.8rem;
+            }
+
+            .article-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .side-card {
+                position: static;
+            }
+
+            .cta-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    
+        /* Crisp header logo */
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.62rem;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand img.brand-mark-img {
+            width: auto;
+            height: 46px;
+            max-width: none;
+            display: block;
+            filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+            flex-shrink: 0;
+        }
+
+        .brand .brand-wordmark {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+            color: #fff;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+            white-space: nowrap;
+        }
+
+        .brand .brand-wordmark strong {
+            display: block;
+            font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+            font-size: 1.22rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .brand .brand-wordmark em {
+            display: block;
+            margin-top: 0.32rem;
+            font-style: normal;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.42em;
+        }
+
+        @media (max-width: 640px) {
+            .brand img.brand-mark-img {
+                height: 38px;
+            }
+
+            .brand .brand-wordmark {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html" aria-label="回到言碩科技首頁"><img src="../assets/yanshuo-logo-lockup.png" alt="言碩科技 Logo"></a>
+            <div class="nav-links">
+                <a href="../index.html#about">關於我們</a>
+                <a href="../index.html#services">服務項目</a>
+                <a href="../insights.html">專欄案例</a>
+                <a href="../vacuum-converter.html">真空換算</a>
+                <a href="../careers.html">人才招募</a>
+                <a href="../index.html#contact">聯絡我們</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="article-hero">
+        <a class="breadcrumb" href="../insights.html">← 回專欄案例</a>
+        <div class="eyebrow">Bake Out｜腔體烘烤</div>
+        <h1>真空腔體為什麼要烘烤？水氣對真空有什麼影響？</h1>
+        <p class="lead">水氣會吸附在腔體內壁與工件表面，抽真空時慢慢釋放，讓抽氣時間拉長、製程穩定性下降。</p>
+        <div class="tag-list"><span>Bake Out</span><span>水氣</span><span>抽氣拖尾</span><span>製程穩定</span></div>
+    </header>
+
+    <main class="article-wrap">
+        <article class="article-content">
+
+            <section class="article-section">
+                <h2>水氣如何影響真空</h2>
+                <ul>
+                    <li>真空腔體暴露大氣後，內壁會吸附大量水氣。</li>
+                    <li>即使粗抽很快，水分子仍會慢慢從金屬表面、縫隙、工件與治具中釋放出來，造成壓力下降變慢。</li>
+                    <li>這就是常見的抽氣拖尾現象。</li>
+                </ul>
+            </section>
+
+            <section class="article-section">
+                <h2>烘烤的目的</h2>
+                <ul>
+                    <li>烘烤 Bake Out 的目的，是提高腔體或工件溫度。</li>
+                    <li>水氣與殘留物獲得能量後會更快脫附，再由幫浦抽走。</li>
+                    <li>對高真空或穩定製程而言，適當烘烤能縮短抽氣時間、降低背景氣體並提升製程重複性。</li>
+                </ul>
+            </section>
+
+            <section class="article-section">
+                <h2>限制與風險</h2>
+                <ul>
+                    <li>烘烤不是越熱越好。</li>
+                    <li>O-ring、感測器、電線、視窗、治具與工件都有耐溫限制。</li>
+                    <li>升溫與降溫不宜過快，避免熱應力、密封失效或零件變形。</li>
+                </ul>
+            </section>
+
+            <section class="article-section">
+                <h2>現場檢查重點</h2>
+                <ul>
+                    <li>先確認腔體與密封件耐溫。</li>
+                    <li>潮濕環境或開腔後，烘烤更有幫助。</li>
+                    <li>烘烤時搭配抽氣，可把脫附氣體帶走。</li>
+                </ul>
+            </section>
+        </article>
+        <aside class="side-card">
+            <h2>其他專欄</h2>
+            <a href="pvd.html">何謂 PVD？</a>
+            <a href="cvd.html">何謂 CVD？</a>
+            <a href="dlc.html">何謂 DLC？</a>
+            <a href="vacuum-pump-selection.html">如何選用幫浦？</a>
+            <a href="leak-rate.html">何謂漏率？真空系統漏氣該怎麼判斷？</a>
+            <a href="gas-ballast.html">何謂氣鎮？真空幫浦為什麼需要 Gas Ballast？</a>
+            <a href="vacuum-pump-troubleshooting.html">真空幫浦抽不下去，常見原因有哪些？</a>
+        </aside>
+    </main>
+
+    <section class="cta-row">
+        <div>
+            <strong>需要真空設備檢修或系統評估？</strong>
+            <p>言碩科技可協助真空設備維修、測漏、改造與零件服務。</p>
+        </div>
+        <a href="../index.html#contact">聯絡我們</a>
+    </section>
+
+    <footer>
+        © 2026 言碩科技 Yen Shuon Tech Co., LTD. All rights reserved.
+    </footer>
+</body>
+</html>
+
